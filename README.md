@@ -1,116 +1,139 @@
-# SecureNestBD
+<div align="center">
 
-A PHP-based e-commerce web application for buying home and office security products. The platform allows customers to browse, search, and purchase security equipment such as CCTV cameras, digital lockers/vaults, and bundled packages — with a full admin panel for managing products and orders.
+<img src="images/securenestbd-logo.png" alt="SecureNestBD" height="56">
 
----
+### An online store for CCTV cameras, digital lockers and security packages in Bangladesh
+
+[![Live demo](https://img.shields.io/badge/Live%20demo-securenestbd.page.gd-ffd98d?style=for-the-badge&labelColor=0b1220)](https://securenestbd.page.gd)
+
+![PHP](https://img.shields.io/badge/PHP-8-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL%20%2F%20MariaDB-4479A1?logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+
+</div>
+
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="SecureNestBD homepage" width="900">
+</p>
+
+## About
+
+SecureNestBD is a PHP and MySQL e-commerce web app for home and office security products. Customers can browse CCTV cameras, digital safes and bundled packages, add them to a cart and check out. Admins manage products, orders, customers and other admins from a separate panel.
+
+Products are priced **per day** (a rental/service model), and packages offer up to 70% off, which the admin refunds after the order.
+
+**Live demo:** https://securenestbd.page.gd
 
 ## Features
 
-### Customer Side
-- **Homepage** — image carousel, product category cards (CCTV, Digital Locker, Packages, Store locator), and a "Products You Might Like" section showing up to 8 items
-- **Product listing & search** — browse products by category via `search.php`
-- **Product detail page** — shows product image, title, description, price, brand, stock status, quantity selector, and delivery info (free delivery for orders ৳200+, otherwise ৳40)
-- **Shopping cart** — add/remove items, view quantity and per-item price, clear cart, item stock status indicator
-- **Checkout** — two payment options: standard checkout (`final.php`) and bKash mobile payment (`final1.php`)
-- **User authentication** — sign up (`signUp.php`), login (`login.php`), and logout (`logout.php`) with PHP session management
-- **Delivery address** — logged-in users see their saved address on the product detail page
+### Store
+- **Homepage** with an auto-playing banner carousel, live product and brand counts, category cards and a "Products you might like" grid
+- **Categories and search**: browse CCTV cameras, lockers & vaults or packages, or search by keyword
+- **Product pages** with hover-to-zoom photos, a quantity stepper, stock status, delivery info and specifications
+- **Shopping cart** with per-item prices, an order summary, remove item and clear cart
+- **Checkout**: standard checkout, or a mobile-payment page for bKash, Nagad and Rocket (demo QR code only)
+- **Accounts**: sign up, log in and log out, with the delivery address saved to the profile
+- **Responsive design** for phones, tablets and desktops, with scroll animations and a sticky navigation bar
 
-### Admin Side
-- Separate admin login panel (`admin/login.php`)
-- Product and order management via the `admin/` module
+### Admin panel (`/admin`)
+- **Products:** add, edit, delete and search
+- **Orders:** view all, mark as done or pending, delete
+- **Customers:** view, edit, delete and search
+- **Admin accounts:** add, edit and delete (an admin can't delete their own account)
 
-### Pricing Model
-- Prices are listed **per day** (rental/service model for security equipment)
-- Package deals offer up to **70% discount**; admin refunds the discount amount manually
+## Screenshots
 
----
+| Product page | Cart |
+|---|---|
+| <img src="docs/screenshots/product.png" alt="Product page"> | <img src="docs/screenshots/cart.png" alt="Shopping cart"> |
 
-## Tech Stack
+| Category page | Login |
+|---|---|
+| <img src="docs/screenshots/category.png" alt="Packages category"> | <img src="docs/screenshots/login.png" alt="Login page"> |
 
-- **Backend** — PHP (server-side scripting, session handling, MySQL queries)
-- **Database** — MySQL (schema in the `SQL/` folder)
-- **Frontend** — HTML, CSS, Bootstrap 3, jQuery
-- **Payment** — bKash integration (mobile payment, Bangladesh)
-- **Server** — Apache via XAMPP / WAMP (local) or any PHP-compatible web host
+<p align="center"><img src="docs/screenshots/mobile.png" alt="Mobile view" width="260"></p>
 
----
+## Tech stack
 
-## Project Structure
+| Layer | Technology |
+|---|---|
+| Backend | PHP 8 (sessions, server-side rendering) |
+| Database | MySQL / MariaDB |
+| Frontend | HTML, Bootstrap 5, custom CSS (`assets/css/theme.css`), vanilla JavaScript (`assets/js/theme.js`) |
+| Fonts and icons | Poppins (Google Fonts), Font Awesome |
+| Hosting | InfinityFree (Apache, PHP 8.3, MariaDB) |
+
+## Run it locally (XAMPP)
+
+1. **Install [XAMPP](https://www.apachefriends.org/)** with PHP 8, then start **Apache** and **MySQL** from the XAMPP Control Panel.
+2. **Clone the repo** into the web folder:
+   ```bash
+   cd C:\xampp\htdocs
+   git clone https://github.com/Skyborg141/Online-Security-System.git SecureNestBD
+   ```
+3. **Create the database.** Open http://localhost/phpmyadmin, create a database named `securenestbd`, open **Import** and import `SQL/securenestbd.sql`.
+4. **Check `db_config.php`.** The defaults (`localhost`, `root`, empty password, `securenestbd`) already match a fresh XAMPP install.
+5. **Open the site** at http://localhost/SecureNestBD/
+
+## Deploy (InfinityFree or any PHP + MySQL host)
+
+1. Create a MySQL database in the hosting control panel and import `SQL/securenestbd.sql` with phpMyAdmin.
+2. Upload the project files directly into `htdocs`, so that `index.php` is at the top level.
+3. Edit `db_config.php` with the host, username, password and database name from the control panel.
+
+## Demo accounts
+
+| Role | Email | Password |
+|---|---|---|
+| Admin (`/admin/login.php`) | `admin@example.com` | `admin` |
+| Customer | `customer1@example.com` | `Demo1234` |
+| Customer | `customer2@example.com` | `Demo1234` |
+
+Change the admin password before you share a public deployment.
+
+## Project structure
 
 ```
-├── SQL/                  # Database schema and seed data (securenestbd.sql)
-├── admin/                # Admin panel (login, product/order management)
-├── images/               # Product and UI images
-├── includes/             # Shared PHP partials
-│   ├── head.php          # HTML head, CSS/JS includes
-│   ├── header.php        # Navigation header
-│   ├── footer.php        # Footer
-│   └── functions.php     # Core functions (DB queries, cart, auth)
-├── db_config.php         # Database connection settings
-├── index.php             # Homepage
-├── product.php           # Product detail page
-├── search.php            # Product search/filter by category
-├── cart.php              # Shopping cart
-├── final.php             # Checkout / order placement
-├── final1.php            # bKash payment page
-├── login.php             # User login
-├── logout.php            # Session logout
-├── signUp.php            # User registration
-├── index.css             # Homepage styles
-├── style.css             # Global styles
+├── admin/                 # Admin panel: products, orders, customers, admins
+│   └── includes/          # Admin header, head and functions
+├── assets/
+│   ├── css/theme.css      # Site design: colours, layout, animations
+│   └── js/theme.js        # Interface effects: scroll reveal, sticky nav, zoom, stepper
+├── docs/screenshots/      # Images used in this README
+├── images/                # Product photos, banners and interface images
+├── includes/
+│   ├── head.php           # <head>, session start and shared assets
+│   ├── header.php         # Navigation bar
+│   ├── footer.php         # Footer and scripts
+│   ├── product_card.php   # Reusable product card
+│   └── functions.php      # Database queries, auth, cart and orders
+├── SQL/securenestbd.sql   # Database schema and sample data
+├── db_config.php          # Database connection settings
+├── index.php              # Homepage
+├── search.php             # Category and search results
+├── product.php            # Product details
+├── cart.php               # Shopping cart
+├── final.php              # Order confirmation
+├── final1.php             # Mobile payment page (demo)
+├── login.php / signUp.php / logout.php
 └── README.md
 ```
 
----
+## Database
 
-## Getting Started
+| Table | Purpose |
+|---|---|
+| `item` | Products: title, brand, category (`cctv`, `locker`, `package`), details, search tags, image, stock, price per day |
+| `user` | Customer accounts and delivery addresses |
+| `orders` | Orders: product, customer, quantity, date and status (0 = pending, 1 = done) |
+| `admin` | Admin accounts |
 
-### Prerequisites
+## Known limitations
 
-- PHP 7.4+
-- MySQL 5.7+
-- XAMPP, WAMP, or any Apache+PHP+MySQL stack
+This is a learning project. These are things to fix before real-world use:
 
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Skyborg141/Online-Security-System.git SecureNestBD
-   ```
-
-2. **Move to your server's web root**
-   ```bash
-   # For XAMPP on Windows
-   move SecureNestBD C:\xampp\htdocs\
-
-   # For Linux
-   cp -r SecureNestBD /var/www/html/
-   ```
-
-3. **Import the database**
-   - Open **phpMyAdmin** at `http://localhost/phpmyadmin`
-   - Create a new database named `securenestbd`
-   - Import `SQL/securenestbd.sql`
-
-4. **Configure the database connection**
-   - Open `db_config.php` in the project root
-   - The defaults (`localhost`, `root`, no password, `securenestbd`) already match a fresh XAMPP install; change them only if your setup differs
-
-5. **Run the app**
-   - Start Apache and MySQL from XAMPP/WAMP Control Panel
-   - Visit `http://localhost/SecureNestBD/`
-
----
-
-## Default Access
-
-| Role  | URL |
-|-------|-----|
-| Customer | `http://localhost/SecureNestBD/` |
-| Admin | `http://localhost/SecureNestBD/admin/login.php` |
-
----
-
-## License
-
-This project does not currently include a license file.
+- **Passwords are stored as plain text.** They should be hashed with `password_hash()` and checked with `password_verify()`.
+- **Queries insert user input directly.** They should use prepared statements to prevent SQL injection.
+- **The bKash/Nagad/Rocket page is a demo.** No real payment gateway is connected, and orders are placed without payment.
+- **The cart lives in the PHP session,** so it's lost when the session ends.
