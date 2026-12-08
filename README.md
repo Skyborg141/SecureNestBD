@@ -37,6 +37,7 @@ Products are priced **per day** (a rental/service model), and packages offer up 
 - **Responsive design** for phones, tablets and desktops, with scroll animations and a sticky navigation bar
 
 ### Admin panel (`/admin`)
+- **Admin-only access:** the Admin link in the navigation bar only appears for a logged-in admin. Admins sign in at `/admin/login.php`
 - **Products:** add, edit, delete and search
 - **Orders:** view all, mark as done or pending, delete
 - **Customers:** view, edit, delete and search
@@ -70,7 +71,7 @@ Products are priced **per day** (a rental/service model), and packages offer up 
 2. **Clone the repo** into the web folder:
    ```bash
    cd C:\xampp\htdocs
-   git clone https://github.com/Skyborg141/Online-Security-System.git SecureNestBD
+   git clone https://github.com/Skyborg141/SecureNestBD.git SecureNestBD
    ```
 3. **Create the database.** Open http://localhost/phpmyadmin, create a database named `securenestbd`, open **Import** and import `SQL/securenestbd.sql`.
 4. **Check `db_config.php`.** The defaults (`localhost`, `root`, empty password, `securenestbd`) already match a fresh XAMPP install.
@@ -90,7 +91,7 @@ Products are priced **per day** (a rental/service model), and packages offer up 
 | Customer | `customer1@example.com` | `Demo1234` |
 | Customer | `customer2@example.com` | `Demo1234` |
 
-Change the admin password before you share a public deployment.
+These accounts come with `SQL/securenestbd.sql` for local testing. The live demo uses a different admin password, and you should change it on any public deployment.
 
 ## Project structure
 
