@@ -1,7 +1,7 @@
 <div align="center">
   
 <p align="SecureNestBD">
-<!--<img src="images/securenestbd-logo.png" alt="SecureNestBD" height="56">
+<!--<img src="images/securenestbd-logo.png" alt="SecureNestBD" height="56">>
 
 ### An online store for CCTV cameras, digital lockers and security packages in Bangladesh
 
